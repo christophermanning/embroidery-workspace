@@ -66,6 +66,9 @@ class Inputs:
                 value = args["value"]()
                 session_state_value = value
                 args["value"] = value
+        elif func_name == "file_uploader":
+            if session_state_value:
+                args["value"] = session_state_value
         else:
             raise ValueError(f"unknown input function: {func_name}")
 
