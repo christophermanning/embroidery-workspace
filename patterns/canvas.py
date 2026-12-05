@@ -1,8 +1,5 @@
-from pyembroidery import EmbPattern, JUMP
-import random
-from patterns.util import distance
-
-from patterns import CanvasPattern, Turtle
+from patterns.canvas_pattern import CanvasPattern
+from patterns.turtle import Turtle
 
 
 # Canvas represents the embroidery suface and the dimensions are machine specific

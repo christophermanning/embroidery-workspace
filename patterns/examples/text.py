@@ -1,12 +1,9 @@
-import streamlit as st
-
 import numpy as np
+import streamlit as st
+from PIL import Image, ImageDraw, ImageFont
 
 from patterns import Pattern, bbox_contains
-
 from patterns.tsp import tsp
-
-from PIL import Image, ImageDraw, ImageFont
 
 
 class Text(Pattern):
@@ -68,7 +65,7 @@ class Text(Pattern):
         for i, c in enumerate(coords):
             turtle.goto(*c)
             if cross_stitch:
-                for z in range(0, 4):
+                for z in range(4):
                     turtle.setheading(45 + (z * 90))
                     turtle.forward(self.canvas.MU)
                     turtle.backward(self.canvas.MU)

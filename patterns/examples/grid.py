@@ -1,11 +1,11 @@
-import streamlit as st
 import random
 from collections import deque
+
+import numpy as np
+import streamlit as st
 from shapely.geometry import Point
 
 from patterns import Pattern
-
-import numpy as np
 
 
 class Grid(Pattern):
@@ -108,12 +108,12 @@ class Grid(Pattern):
             rows = dimension
             cols = dimension - 1
             for _ in range(dimension * dimension):
-                for _ in range(0, rows):
+                for _ in range(rows):
                     xi += direction
                     tcoords.append(coords[yi * dimension + xi])
                 rows -= 1
 
-                for _ in range(0, cols):
+                for _ in range(cols):
                     yi += direction
                     tcoords.append(coords[yi * dimension + xi])
                 cols -= 1
@@ -124,11 +124,11 @@ class Grid(Pattern):
         elif path == "Diagonal":
             tcoords = []
 
-            for k in range(0, dimension * 2):
+            for k in range(dimension * 2):
                 tmp = []
 
                 # increment k so the first, 0, row is created
-                for j in range(0, k + 1):
+                for j in range(k + 1):
                     i = k - j
                     if i < dimension and j < dimension:
                         tmp.append(coords[i * dimension + j])

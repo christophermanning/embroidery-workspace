@@ -1,11 +1,10 @@
+import importlib
 import os
 import pkgutil
-import importlib
-
 import unittest
 
-from patterns import Pattern, Canvas
 from inputs import Inputs
+from patterns import Canvas, Pattern
 
 patterns_dir = os.path.dirname(__file__) + "/../patterns"
 packages = pkgutil.walk_packages(path=[patterns_dir])

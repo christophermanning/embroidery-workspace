@@ -40,7 +40,7 @@ class Diagnostics(Pattern):
         turtle.goto(0, 0)
 
         # canvas outline
-        for i in range(0, 4):
+        for i in range(4):
             dim = self.canvas.width if i % 2 == 0 else self.canvas.height
             turtle.forward(dim, max_stitch_distance)
             turtle.right(-90)
@@ -62,7 +62,7 @@ class Diagnostics(Pattern):
         for i, sd in enumerate(range(min_stitch_distance, max_stitch_distance + 1, 2)):
             turtle.goto(size + i * size, cursor[1] + size)
 
-            for i in range(0, 4):
+            for i in range(4):
                 turtle.forward(sd)
                 turtle.right(-90)
 

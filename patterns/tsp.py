@@ -1,6 +1,6 @@
 import math
 
-from ortools.constraint_solver import routing_enums_pb2, pywrapcp
+from ortools.constraint_solver import pywrapcp, routing_enums_pb2
 
 
 # documentation: https://developers.google.com/optimization/routing/tsp

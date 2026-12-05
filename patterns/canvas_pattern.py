@@ -1,6 +1,5 @@
-from pyembroidery import EmbPattern, JUMP
-
-from shapely import Polygon, LineString, affinity
+from pyembroidery import JUMP, EmbPattern
+from shapely import LineString, Polygon, affinity
 
 
 # add custom methods to EmbPattern

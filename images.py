@@ -1,10 +1,10 @@
 # https://playwright.dev/python/docs/library#usage
-from playwright.sync_api import sync_playwright
-from PIL import Image, ImageDraw, ImageFont
 import subprocess
 
-from util import clean_basename
+from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
 
+from util import clean_basename
 
 with sync_playwright() as p:
     browser = p.firefox.launch()
@@ -12,16 +12,16 @@ with sync_playwright() as p:
     screenshot_size = {"width": 1200, "height": 1100}
     page = browser.new_page(color_scheme="dark", viewport=screenshot_size)
 
-    page.goto(f"http://localhost:8501/?pattern=Text&text=+Hello%0AWorld")
+    page.goto("http://localhost:8501/?pattern=Text&text=+Hello%0AWorld")
     page.get_by_test_id("completed").wait_for()
     page.screenshot(
         path="screenshot.png", full_page=True, clip={"x": 1, "y": 10} | screenshot_size
     )
     subprocess.run(
-        [f"mogrify -strip -thumbnail 800x -path /src/ /src/screenshot.png"],
+        ["mogrify -strip -thumbnail 800x -path /src/ /src/screenshot.png"],
         shell=True,
     )
-    print(f"generated application thumbnail")
+    print("generated application thumbnail")
 
     patterns = ["Grid", "Hilbert+Curve", "Random+Walk", "Spiral", "Sierpiński Triangle"]
     for pattern in patterns:

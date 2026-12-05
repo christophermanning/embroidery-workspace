@@ -4,7 +4,6 @@ from patterns import Pattern, Turtle
 
 
 class HilbertCurve(Pattern):
-    @staticmethod
     def options():
         return {
             "label": "Hilbert Curve",
@@ -14,7 +13,7 @@ class HilbertCurve(Pattern):
                     "args": {
                         "label": "Iterations",
                         "min_value": 1,
-                        "max_value": 6,
+                        "max_value": 7,
                         "step": 1,
                         "value": 5,
                     },
@@ -26,7 +25,7 @@ class HilbertCurve(Pattern):
                         "min_value": 10,
                         "max_value": 100,
                         "step": 1,
-                        "value": 32,
+                        "value": 30,
                     },
                 },
                 "angle": {

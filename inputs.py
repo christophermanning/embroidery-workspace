@@ -1,7 +1,7 @@
-import streamlit as st
 import urllib
-from typing import Tuple
 from ast import literal_eval
+
+import streamlit as st
 
 
 class Inputs:
@@ -20,10 +20,10 @@ class Inputs:
     def input_value(
         self,
         func_name: str,
-        session_state_value: str | int | float,
-        query_param_value: str | int | float,
+        session_state_value: str | float,
+        query_param_value: str | float,
         **args,
-    ) -> Tuple[dict, str | int | float]:
+    ) -> tuple[dict, str | int | float]:
         if type(query_param_value) == str and len(query_param_value) > 100:
             raise ValueError(f"query param is too long for {func_name}")
 

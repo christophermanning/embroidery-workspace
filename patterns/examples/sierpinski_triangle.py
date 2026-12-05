@@ -1,6 +1,6 @@
-from numpy import ma
-import streamlit as st
 import random
+
+import streamlit as st
 
 from patterns import Pattern, Turtle
 

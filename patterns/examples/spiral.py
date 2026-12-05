@@ -1,6 +1,6 @@
 import streamlit as st
 
-from patterns import Pattern, Turtle
+from patterns import Pattern
 
 
 class Spiral(Pattern):

@@ -1,5 +1,6 @@
-import streamlit as st
 import random
+
+import streamlit as st
 
 from patterns import Pattern, Turtle, bbox_contains
 
@@ -60,7 +61,7 @@ class RandomWalk(Pattern):
         turtle.goto(*self.canvas.centroid)
 
         headings = range(0, 360, heading_step)
-        for i in range(0, steps):
+        for i in range(steps):
             turtle.setheading(random.choice(headings))
             turtle.forward(random.uniform(min_step, max_step))
 

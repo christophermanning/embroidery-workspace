@@ -17,7 +17,7 @@ clean:
 RUN_ARGS=--rm -it --volume ./:/src ${NAME}
 
 format: build
-	@docker run $(RUN_ARGS) black . --exclude=""
+	@docker run $(RUN_ARGS) bash -c "black . --exclude="" && ruff check . --fix"
 
 lint: build
 	@docker run $(RUN_ARGS) mypy app.py patterns/*.py patterns/examples/*.py

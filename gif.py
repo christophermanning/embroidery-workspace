@@ -1,6 +1,8 @@
-import os, glob
-from pyembroidery import write_png, EmbThread
+import glob
+import os
+
 import imageio.v3 as iio
+from pyembroidery import write_png
 
 
 class Gif:
